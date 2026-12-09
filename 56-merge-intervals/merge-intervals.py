@@ -1,28 +1,25 @@
 class Solution:
     def merge(self, intervals: list[list[int]]) -> list[list[int]]:
-        #merge overlapping intervals that covers all the interval input -> greedy intervals, keeping the best and not look back
-        #sorting by the start
-        intervals.sort(key=lambda x: x[0])
+        #we use sorting the intervals and greedy to keep the best
+        #we will have res [[start1,end1], [start2, end2]] example [1,3] [2,4]
+        intervals.sort(key=lambda x: (x[0], x[1]))
+        #edge case: if the intervals is empty
         if not intervals:
             return []
+        #append the first intervals to res list
         res = [intervals[0]]
-        #need to sort the intervals 
-        for i in range(1, len(intervals)):
-            #compare the current interval with last merged interval
+        for i in range(1, (len(intervals))):
+            #check to see if the start res intervals < ending of res intervals: overlap
             if intervals[i][0] <= res[-1][1]:
+                #merge:
                 res[-1][1] = max(res[-1][1], intervals[i][1])
             else:
+                #not overlap:
                 res.append(intervals[i])
+        return res
 
-            # #edge case: if the intervals is completely covers, then get the bigger one:
-            # if intervals[i][0] <= intervals[i+1][0] and intervals[i][1] <= intervals[i+1][1]
-            #     res.append([intervals[i+1][0], intervals[i+1][1]])
+        
 
-            # if intervals[i+1][0] <= intervals[i][1]:
-            #     res.append([intervals[i][0], intervals[i+1][1]]) 
-        return res 
-        #how to merge: if it is overlap: [start1, end1] [start2, end2] which is start2 <= end1, merge with the new intervals [start1, end2]
-        #else: if it is not overlap, move to the next one [start3, end3]
 
 
             
